@@ -2,7 +2,7 @@ import axios from 'axios'
 import { user } from '../data/user'
 import { Goal, Transaction, User } from './types'
 
-export const API_ROOT = 'https://fencer-commbank.azurewebsites.net'
+export const API_ROOT = 'http://localhost:5203'
 
 export async function getUser(): Promise<User | null> {
   try {
@@ -45,8 +45,8 @@ export async function createGoal(): Promise<Goal | null> {
 
 export async function updateGoal(goalId: string, updatedGoal: Goal): Promise<boolean> {
   try {
-    await axios.put(`${API_ROOT}/api/Goal/${goalId}`, updatedGoal)
-    return true
+    const response = await axios.put(`${API_ROOT}/api/Goal/${goalId}`, updatedGoal)
+    return response.status === 204 || (response.status >= 200 && response.status < 300)
   } catch (error: any) {
     return false
   }
